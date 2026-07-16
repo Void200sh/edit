@@ -26,8 +26,22 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('register') }}"><i class="fas fa-user-plus"></i> Daftar</a>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+                                    <i class="fas fa-user-plus"></i> Daftar
+                                </a>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="{{ route('register.student.form') }}">
+                                        <i class="fas fa-user-graduate text-success"></i> Sebagai Siswa
+                                    </a>
+                                    <a class="dropdown-item" href="{{ route('register.industry.form') }}">
+                                        <i class="fas fa-building text-primary"></i> Sebagai Industri
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="{{ route('register') }}">
+                                        <i class="fas fa-user-plus text-muted"></i> Daftar Cepat
+                                    </a>
+                                </div>
                             </li>
                         @else
                             <li class="nav-item dropdown">
@@ -69,6 +83,9 @@
     @endif
     @if (session('error'))
         <script>Swal.fire({icon:'error',title:'Gagal!',text:'{{ session('error') }}',timer:3000,showConfirmButton:false})</script>
+    @endif
+    @if (session('warning'))
+        <script>Swal.fire({icon:'warning',title:'Perhatian!',text:'{{ session('warning') }}',timer:5000,showConfirmButton:false})</script>
     @endif
 </body>
 </html>

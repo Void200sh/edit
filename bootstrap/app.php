@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\CheckEmailVerified;
+use App\Http\Middleware\CheckIndustryStatus;
+use App\Http\Middleware\CheckRole;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Foundation\Application;
@@ -17,6 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => RoleMiddleware::class,
             'guest' => RedirectIfAuthenticated::class,
+            'check.role' => CheckRole::class,
+            'industry.status' => CheckIndustryStatus::class,
+            'verified' => CheckEmailVerified::class,
+            'onboarding' => \App\Http\Middleware\CheckIndustryOnboarding::class,
         ]);
 
         // Exclude logout route from CSRF protection for reliability

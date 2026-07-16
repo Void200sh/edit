@@ -14,11 +14,20 @@ class Siswa extends Model
         'nisn',
         'nama_lengkap',
         'jenis_kelamin',
+        'tanggal_lahir',
         'alamat',
         'no_telp',
+        'email',
         'kelas_id',
         'foto',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'tanggal_lahir' => 'date',
+        ];
+    }
 
     public function user()
     {

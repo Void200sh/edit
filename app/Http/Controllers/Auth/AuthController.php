@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Helpers\ActivityLogHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Industri;
 use App\Models\Siswa;
@@ -71,9 +72,40 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             $user = Auth::user();
+
+            // Check if user is active
             if (!$user->is_active) {
                 Auth::logout();
-                return back()->withErrors(['email' => 'Akun Anda telah dinonaktifkan.']);
+                return back()->withErrors(['email' => 'Akun Anda telah dinonaktifkan.'])->onlyInput('email');
+            }
+
+            // Check if email is verified (skip for admin/guru)
+            if (!$user->hasVerifiedEmail() && !in_array($user->role, ['admin_sekolah', 'guru'])) {
+                Auth::logout();
+
+                if ($user->role === 'industri') {
+                    // Check if industry is pending approval
+                    $industri = $user->industri;
+                    if ($industri && $industri->isPending()) {
+                        return redirect()->route('industri.pending')
+                            ->with('warning', 'Pendaftaran Anda masih menunggu persetujuan admin.');
+                    }
+                }
+
+                return redirect()->route('verification.notice')
+                    ->with('warning', 'Silakan verifikasi email Anda terlebih dahulu.')
+                    ->with('email', $user->email);
+            }
+
+            // Check industry rejected status
+            if ($user->role === 'industri') {
+                $industri = $user->industri;
+                if ($industri && $industri->isRejected()) {
+                    Auth::logout();
+                    return back()->withErrors([
+                        'email' => 'Pendaftaran industri Anda ditolak. Alasan: ' . ($industri->rejected_reason ?? 'Silakan hubungi admin.')
+                    ])->onlyInput('email');
+                }
             }
 
             return redirect()->intended(route($user->dashboard_route));

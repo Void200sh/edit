@@ -65,6 +65,34 @@ return [
             'transport' => 'resend',
         ],
 
+        'industri' => [
+            'transport' => 'smtp',
+            'host' => env('MAIL_HOST', 'smtp.gmail.com'),
+            'port' => env('MAIL_PORT', 587),
+            'username' => env('MAIL_USERNAME'),
+            'password' => env('MAIL_PASSWORD'),
+            'encryption' => 'tls',
+            'from' => [
+                'address' => env('MAIL_FROM_ADDRESS', 'maskengg94@gmail.com'),
+                'name' => env('MAIL_FROM_NAME', 'Sistem PKL'),
+            ],
+            'timeout' => null,
+        ],
+
+        'siswa' => [
+            'transport' => 'smtp',
+            'host' => env('MAIL_SISWA_HOST', 'smtp.gmail.com'),
+            'port' => env('MAIL_SISWA_PORT', 587),
+            'username' => env('MAIL_SISWA_USERNAME'),
+            'password' => env('MAIL_SISWA_PASSWORD'),
+            'encryption' => 'tls',
+            'from' => [
+                'address' => env('MAIL_SISWA_FROM_ADDRESS', 'pixelest98@gmail.com'),
+                'name' => env('MAIL_SISWA_FROM_NAME', 'Sistem PKL'),
+            ],
+            'timeout' => null,
+        ],
+
         'sendmail' => [
             'transport' => 'sendmail',
             'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),

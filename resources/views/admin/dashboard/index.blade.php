@@ -158,6 +158,121 @@
     </div>
 </div>
 
+<!-- New Registration Stats Row -->
+<div class="row">
+    <div class="col-xl-4 col-md-6 mb-4 animate-slide-up stagger-1">
+        <div class="card border-left-success shadow h-100 py-2 card-stats">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Siswa Terverifikasi</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalSiswaTerverifikasi }}</div>
+                        <small class="text-muted">Sudah verifikasi email</small>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-user-check fa-3x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+            <i class="fas fa-check-circle icon-bg"></i>
+        </div>
+    </div>
+    <div class="col-xl-4 col-md-6 mb-4 animate-slide-up stagger-2">
+        <div class="card border-left-primary shadow h-100 py-2 card-stats">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Industri Terverifikasi</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalIndustriTerverifikasi }}</div>
+                        <small class="text-muted">Aktif bermitra</small>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-building fa-3x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+            <i class="fas fa-check-double icon-bg"></i>
+        </div>
+    </div>
+    <div class="col-xl-4 col-md-6 mb-4 animate-slide-up stagger-3">
+        <div class="card border-left-warning shadow h-100 py-2 card-stats">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Industri Pending
+                            @if($totalIndustriPending > 0)
+                                <span class="badge badge-danger badge-counter ml-1">{{ $totalIndustriPending }}</span>
+                            @endif
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalIndustriPending }}</div>
+                        <small class="text-muted">Menunggu persetujuan</small>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-clock fa-3x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+            <i class="fas fa-hourglass-half icon-bg"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Pending Industries List -->
+@if($totalIndustriPending > 0)
+<div class="card shadow mb-4 animate-fade-in">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-warning">
+            <i class="fas fa-clock"></i> Industri Menunggu Persetujuan
+            <span class="badge badge-danger ml-2">{{ $totalIndustriPending }}</span>
+        </h6>
+        <a href="{{ route('admin.industri.index') }}" class="btn btn-sm btn-warning">
+            <i class="fas fa-arrow-right"></i> Lihat Semua
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Perusahaan</th>
+                        <th>PIC</th>
+                        <th>Bidang Usaha</th>
+                        <th>Tanggal Daftar</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($industriPendingList as $item)
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="mr-2">
+                                    <i class="fas fa-building fa-2x text-warning"></i>
+                                </div>
+                                <div>
+                                    <div class="font-weight-bold">{{ $item->nama_perusahaan }}</div>
+                                    <small class="text-muted">{{ $item->user->email ?? '-' }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ $item->pic_name ?? '-' }}</td>
+                        <td>{{ $item->bidang_usaha ?? '-' }}</td>
+                        <td>{{ $item->created_at->format('d/m/Y H:i') }}</td>
+                        <td>
+                            <a href="{{ route('admin.industri.detail', $item->id) }}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-eye"></i> Review
+                            </a>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@endif
+
 <!-- Charts Row -->
 <div class="row">
     <div class="col-lg-8 mb-4 animate-slide-left">
